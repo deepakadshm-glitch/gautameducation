@@ -1,0 +1,622 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gautam Jha | Market Learning Community</title><meta name="description" content=""><style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+--bg:#080d12;
+--card:#101a20;
+--green:#b7f36b;
+--muted:#9aa8a9;
+--border:#253238;
+}
+
+body{
+background:var(--bg);
+color:#f5f7f4;
+font-family:Arial,Helvetica,sans-serif;
+line-height:1.6;
+}
+
+.container{
+width:min(100% - 36px,1100px);
+margin:auto;
+}
+
+header{
+height:75px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid var(--border);
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:12px;
+font-size:17px;
+font-weight:800;
+}
+
+.brand img{
+width:42px;
+height:42px;
+border-radius:50%;
+object-fit:cover;
+}
+
+.free-tag{
+color:var(--green);
+font-size:12px;
+border:1px solid #526b3d;
+padding:6px 12px;
+border-radius:30px;
+}
+
+.hero{
+padding:85px 0 65px;
+display:grid;
+grid-template-columns:1fr 1fr;
+align-items:center;
+gap:45px;
+}
+
+.eyebrow{
+color:var(--green);
+font-size:13px;
+font-weight:bold;
+letter-spacing:2px;
+margin-bottom:18px;
+}
+
+h1{
+font-size:clamp(43px,6vw,72px);
+line-height:1.08;
+letter-spacing:-2px;
+margin-bottom:23px;
+}
+
+h1 span{color:var(--green)}
+
+.hero-text{
+color:var(--muted);
+font-size:17px;
+max-width:510px;
+margin-bottom:30px;
+}
+
+.join-btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:12px;
+background:var(--green);
+color:#10170d;
+text-decoration:none;
+font-size:16px;
+font-weight:800;
+padding:17px 25px;
+border-radius:9px;
+transition:.2s;
+}
+
+.join-btn:hover{
+transform:translateY(-3px);
+background:#caff86;
+}
+
+.join-btn svg{
+width:21px;
+height:21px;
+}
+
+.trust{
+display:flex;
+gap:17px;
+flex-wrap:wrap;
+color:var(--muted);
+font-size:12px;
+margin-top:20px;
+}
+
+.trust span::before{
+content:"✓ ";
+color:var(--green);
+}
+
+.market-card{
+background:linear-gradient(145deg,#17252a,#101a20);
+border:1px solid var(--border);
+border-radius:17px;
+padding:25px;
+box-shadow:0 20px 65px rgba(0,0,0,.3);
+}
+
+.market-heading{
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:var(--muted);
+font-size:12px;
+}
+
+.live-dot{
+color:var(--green);
+}
+
+.market-price{
+font-size:35px;
+font-weight:800;
+margin-top:23px;
+}
+
+.market-change{
+color:var(--green);
+font-size:14px;
+}
+
+.chart{
+width:100%;
+height:175px;
+margin-top:22px;
+}
+
+.chart svg{
+width:100%;
+height:100%;
+}
+
+.chart-labels{
+display:flex;
+justify-content:space-between;
+color:#7e9090;
+font-size:11px;
+margin-top:8px;
+}
+
+.chart-note{
+font-size:11px;
+color:#81908f;
+margin-top:18px;
+}
+
+.section{
+padding:75px 0;
+border-top:1px solid var(--border);
+}
+
+.section-title{
+font-size:clamp(28px,4vw,40px);
+margin-bottom:12px;
+}
+
+.section-subtitle{
+color:var(--muted);
+max-width:570px;
+margin-bottom:35px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:17px;
+}
+
+.card{
+background:var(--card);
+border:1px solid var(--border);
+padding:23px;
+border-radius:13px;
+}
+
+.card-icon{
+font-size:26px;
+margin-bottom:17px;
+}
+
+.card h3{
+font-size:17px;
+margin-bottom:10px;
+}
+
+.card p{
+color:var(--muted);
+font-size:13px;
+}
+
+.topics{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:13px;
+}
+
+.topic{
+padding:20px;
+background:var(--card);
+border:1px solid var(--border);
+border-radius:11px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+}
+
+.topic span{
+font-weight:700;
+}
+
+.topic small{
+color:var(--green);
+font-size:12px;
+}
+
+.mentor{
+display:grid;
+grid-template-columns:.8fr 1.2fr;
+gap:35px;
+align-items:center;
+background:#111c21;
+border:1px solid var(--border);
+border-radius:17px;
+padding:35px;
+}
+
+.mentor-image{
+width:100%;
+min-height:240px;
+border-radius:12px;
+background:radial-gradient(circle at center,#304b39,#14201e 70%);
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.mentor-image img{
+width:150px;
+height:150px;
+border-radius:50%;
+object-fit:cover;
+border:4px solid var(--green);
+}
+
+.mentor h2{
+font-size:32px;
+margin-bottom:15px;
+}
+
+.mentor p{
+color:var(--muted);
+margin-bottom:20px;
+}
+
+.faq{
+max-width:750px;
+}
+
+.faq details{
+border-bottom:1px solid var(--border);
+padding:20px 0;
+}
+
+.faq summary{
+font-size:16px;
+font-weight:700;
+cursor:pointer;
+}
+
+.faq details p{
+color:var(--muted);
+font-size:14px;
+margin-top:13px;
+}
+
+.final-cta{
+text-align:center;
+padding:75px 20px;
+background:linear-gradient(145deg,#14221d,#101a20);
+border:1px solid var(--border);
+border-radius:18px;
+margin-bottom:65px;
+}
+
+.final-cta h2{
+font-size:clamp(28px,5vw,43px);
+margin-bottom:12px;
+}
+
+.final-cta p{
+color:var(--muted);
+margin-bottom:25px;
+}
+
+footer{
+border-top:1px solid var(--border);
+padding:25px 0;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
+flex-wrap:wrap;
+color:var(--muted);
+font-size:13px;
+}
+
+footer a{
+color:var(--green);
+text-decoration:none;
+font-weight:bold;
+}
+
+.disclaimer{
+font-size:11px;
+color:#74817f;
+padding:0 0 25px;
+}
+
+@media(max-width:800px){
+.hero{
+grid-template-columns:1fr;
+padding:65px 0 45px;
+gap:35px;
+}
+.cards{grid-template-columns:1fr 1fr}
+.mentor{grid-template-columns:1fr}
+.mentor-image{min-height:190px}
+}
+
+@media(max-width:480px){
+.container{width:calc(100% - 32px)}
+h1{font-size:47px}
+.hero-text{font-size:15px}
+.join-btn{width:100%}
+.cards{grid-template-columns:1fr}
+.topics{grid-template-columns:1fr}
+.market-card{padding:19px}
+.market-price{font-size:30px}
+.section{padding:55px 0}
+.mentor{padding:22px}
+footer{justify-content:center;text-align:center}
+}
+</style><style>html body footer.pb-made{position:fixed!important;top:auto!important;left:auto!important;right:0!important;bottom:0!important;z-index:2147483000!important;display:flex!important;flex-direction:row!important;justify-content:flex-end!important;align-items:center!important;width:auto!important;max-width:none!important;height:auto!important;min-height:0!important;margin:0!important;padding:12px 16px calc(12px + env(safe-area-inset-bottom))!important;border:0!important;background:none!important;box-shadow:none!important;gap:0!important;transform:none!important;opacity:1!important;visibility:visible!important;pointer-events:none}html body footer.pb-made a{display:inline-block!important;line-height:0!important;margin:0!important;padding:0!important;border:0!important;background:none!important;pointer-events:auto;filter:drop-shadow(0 4px 12px rgba(0,0,0,.18));transition:transform .15s}html body footer.pb-made a:hover{transform:translateY(-2px)}html body footer.pb-made img{display:block!important;height:32px!important;width:auto!important;max-width:60vw!important;margin:0!important;padding:0!important;border:0!important}@media (max-width:768px){body{padding-bottom:calc(54px + env(safe-area-inset-bottom))}html body footer.pb-made{left:0!important;padding:8px 12px calc(8px + env(safe-area-inset-bottom))!important}html body footer.pb-made img{height:35px!important}}</style></head><body><div class="container">
+
+<header>
+  <div class="brand">
+    <img src="/media/083d323fbe4536868364de34_c08e293360ac8704a7a82e67b206191b.jpg" alt="Gautam Jha" />
+    <span>Gautam Jha</span>
+  </div>
+  <div class="free-tag">100% FREE COMMUNITY</div>
+</header>
+
+
+<section class="hero">
+
+<div>
+  <div class="eyebrow">WELCOME TO THE COMMUNITY</div>
+
+  <h1>Learn the markets<br />with <span>Gautam Jha</span></h1>
+
+  <p class="hero-text">
+    Daily educational insights, simple chart breakdowns
+    and practical market learning — straight to your Telegram.
+  </p>
+
+  <a data-pb-join="true" class="join-btn" href="https://t.me/+H_KVyxd2JCc3MTQ1" target="_blank" rel="noopener noreferrer">
+
+     <svg viewbox="0 0 24 24" fill="currentColor">
+       <path d="M21.4 3.6 18.2 20c-.24 1.16-.88 1.44-1.78.9l-4.92-3.63-2.38 2.29c-.26.26-.48.48-.98.48l.35-5.01 9.12-8.24c.4-.35-.09-.55-.62-.2L5.72 13.7.87 12.18c-1.05-.33-1.07-1.05.22-1.54L20.06 3.2c.87-.32 1.63.21 1.34.4Z"></path>
+     </svg>
+
+     Join Telegram — Free
+  </a>
+
+  <div class="trust">
+    <span>Free to join</span>
+    <span>Beginner friendly</span>
+    <span>Learn at your pace</span>
+  </div>
+</div>
+
+
+<div class="market-card">
+
+  <div class="market-heading">
+    <span>MARKET VIEW · SAMPLE</span>
+    <span class="live-dot">● EDUCATIONAL</span>
+  </div>
+
+  <div class="market-price">24,166.14</div>
+  <div class="market-change">+188.24 (+0.79%)</div>
+
+  <div class="chart">
+    <svg viewbox="0 0 400 175" preserveaspectratio="none">
+      <defs>
+        <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#b7f36b" stop-opacity=".25"></stop>
+          <stop offset="100%" stop-color="#b7f36b" stop-opacity="0"></stop>
+        </linearGradient>
+      </defs>
+      <g stroke="#34433f" stroke-width="1">
+        <path d="M0 30H400 M0 75H400 M0 120H400 M0 165H400"></path>
+      </g>
+      <path d="M0 145 L25 130 L48 137 L72 105 L98 117 L125 90 L150 103 L175 65 L200 78 L225 52 L250 67 L275 38 L300 50 L325 23 L350 35 L375 12 L400 18 L400 175 L0 175Z" fill="url(#area)"></path>
+      <path d="M0 145 L25 130 L48 137 L72 105 L98 117 L125 90 L150 103 L175 65 L200 78 L225 52 L250 67 L275 38 L300 50 L325 23 L350 35 L375 12 L400 18" fill="none" stroke="#b7f36b" stroke-width="3"></path>
+    </svg>
+  </div>
+
+  <div class="chart-labels">
+    <span>9:15</span>
+    <span>11:00</span>
+    <span>13:00</span>
+    <span>15:30</span>
+  </div>
+
+  <p class="chart-note">
+    Illustrative chart for learning — not live market data.
+  </p>
+
+</div>
+</section>
+
+
+<section class="section">
+
+<h2 class="section-title">What you get inside</h2>
+
+<p class="section-subtitle">
+Everything to build your market knowledge — explained in a simple way.
+</p>
+
+<div class="cards">
+
+<div class="card">
+  <div class="card-icon">📊</div>
+  <h3>Daily Market Learning</h3>
+  <p>Educational market observations and important concepts.</p>
+</div>
+
+<div class="card">
+  <div class="card-icon">📈</div>
+  <h3>Chart Breakdowns</h3>
+  <p>Simple explanations of charts, trends and price movements.</p>
+</div>
+
+<div class="card">
+  <div class="card-icon">🎯</div>
+  <h3>Learn Step by Step</h3>
+  <p>Understand market fundamentals at your own pace.</p>
+</div>
+
+<div class="card">
+  <div class="card-icon">🛡️</div>
+  <h3>Risk Awareness</h3>
+  <p>Understand financial risk and responsible decision-making.</p>
+</div>
+
+</div>
+</section>
+
+
+<section class="section">
+
+<h2 class="section-title">What we cover</h2>
+
+<p class="section-subtitle">
+Explore the different topics covered in our educational community.
+</p>
+
+<div class="topics">
+
+<div class="topic">
+  <span>Price Action</span>
+  <small>Charts &amp; Trends</small>
+</div>
+
+<div class="topic">
+  <span>Risk Management</span>
+  <small>Risk Awareness</small>
+</div>
+
+<div class="topic">
+  <span>Market Basics</span>
+  <small>Fundamentals</small>
+</div>
+
+<div class="topic">
+  <span>Trading Psychology</span>
+  <small>Mindset</small>
+</div>
+
+</div>
+</section>
+
+
+<section class="section">
+
+<div class="mentor">
+
+<div class="mentor-image">
+  <img src="/media/083d323fbe4536868364de34_c08e293360ac8704a7a82e67b206191b.jpg" alt="Gautam Jha community logo" />
+</div>
+
+<div>
+  <div class="eyebrow">MEET YOUR MENTOR</div>
+
+  <h2>Hi, I'm Gautam 👋</h2>
+
+  <p>
+    I share market knowledge in a simple and practical way.
+    This community is focused on learning, understanding charts
+    and building awareness about financial markets.
+  </p>
+
+  <a data-pb-join="true" class="join-btn" href="https://t.me/+H_KVyxd2JCc3MTQ1" target="_blank" rel="noopener noreferrer">
+     Join Our Community
+  </a>
+</div>
+
+</div>
+</section>
+
+
+<section class="section">
+
+<h2 class="section-title">Questions</h2>
+
+<p class="section-subtitle">
+A few things you may want to know.
+</p>
+
+<div class="faq">
+
+<details>
+<summary>Is the Telegram community free?</summary>
+<p>Yes, joining the community is free.</p>
+</details>
+
+<details>
+<summary>Is this suitable for beginners?</summary>
+<p>Yes. Educational topics are explained in simple language.</p>
+</details>
+
+<details>
+<summary>How can I join?</summary>
+<p>Click the Join Telegram button and follow the Telegram joining instructions.</p>
+</details>
+
+<details>
+<summary>Does this community guarantee profits?</summary>
+<p>No. Financial markets involve risk. No returns or profits are guaranteed.</p>
+</details>
+
+</div>
+</section>
+
+
+<section class="final-cta">
+
+<h2>Ready to start learning?</h2>
+
+<p>Free educational updates. A community that learns together.</p>
+
+<a data-pb-join="true" class="join-btn" href="https://t.me/+H_KVyxd2JCc3MTQ1" target="_blank" rel="noopener noreferrer">
+   Join Telegram — Free →
+</a>
+
+</section>
+
+<footer>
+
+<div>©️ 2026 Gautam Jha. All Rights Reserved.</div>
+
+<div>
+Ads managed by
+<a href="https://t.me/+H_KVyxd2JCc3MTQ1" target="_blank" rel="noopener noreferrer">
+Kunal
+</a>
+</div>
+
+</footer>
+
+<p class="disclaimer">
+For educational purposes only. Not investment advice.
+Financial markets involve risk. No returns are guaranteed.
+</p>
